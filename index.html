@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Async JavaScript and Rendering Deep Dive</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <p class="hero__kicker">Deep Dive</p>
+    <h1 class="hero__title">ASYNC<br />JS<br />LOOP</h1>
+    <p class="hero__sub">Event loop, microtasks, promises, errors, debounce, throttle, abort.</p>
+  </header>
+
+  <main class="wrap">
+    <section class="card" id="demo-event-loop">
+      <h2>1. Event loop ordering</h2>
+      <p class="card__hint">Click the button. Sync code, then promises (microtasks), then timers (macrotasks).</p>
+      <button class="btn" id="btn-event-loop">Run ordering demo</button>
+      <pre class="out" id="out-event-loop"></pre>
+    </section>
+
+    <section class="card" id="demo-microtasks">
+      <h2>2. Microtasks vs macrotasks</h2>
+      <p class="card__hint">A full microtask queue drains before ONE macrotask (setTimeout) runs.</p>
+      <button class="btn" id="btn-microtasks">Run queue demo</button>
+      <pre class="out" id="out-microtasks"></pre>
+    </section>
+
+    <section class="card" id="demo-chain">
+      <h2>3. Promise chaining</h2>
+      <p class="card__hint">Values flow down the chain; a catch stops the skip and recovery resumes the chain.</p>
+      <button class="btn" id="btn-chain">Run chain demo</button>
+      <pre class="out" id="out-chain"></pre>
+    </section>
+
+    <section class="card" id="demo-errors">
+      <h2>4. async/await error handling</h2>
+      <p class="card__hint">try/catch around await, plus .catch() on fire-and-forget calls.</p>
+      <button class="btn" id="btn-errors">Run error demo</button>
+      <pre class="out" id="out-errors"></pre>
+    </section>
+
+    <section class="card" id="demo-debounce">
+      <h2>5. Debouncing</h2>
+      <p class="card__hint">Type in the box. Only after 400ms of silence does the call fire.</p>
+      <input class="input" id="input-debounce" placeholder="Type here..." />
+      <pre class="out" id="out-debounce"></pre>
+    </section>
+
+    <section class="card" id="demo-throttle">
+      <h2>6. Throttling</h2>
+      <p class="card__hint">Move your mouse over the red zone. At most one call per 500ms.</p>
+      <div class="hotzone" id="hotzone">MOVE MOUSE HERE</div>
+      <pre class="out" id="out-throttle"></pre>
+    </section>
+
+    <section class="card" id="demo-abort">
+      <h2>7. Request cancellation with AbortController</h2>
+      <p class="card__hint">Start a slow fetch, then cancel it. The promise rejects with an AbortError.</p>
+      <div class="row">
+        <button class="btn" id="btn-abort-start">Start fetch</button>
+        <button class="btn btn--ghost" id="btn-abort-cancel">Cancel fetch</button>
+      </div>
+      <pre class="out" id="out-abort"></pre>
+    </section>
+
+    <section class="card card--red" id="demo-tests">
+      <h2>Self-tests</h2>
+      <p class="card__hint card__hint--white">Runs automatically on page load. Every claim in this guide is asserted here.</p>
+      <pre class="out out--yellow" id="out-tests"></pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Async JS Deep Dive · built with the Red Chunks / Snowy White / Yellow Hunt palette</p>
+  </footer>
+
+  <script src="js/event-loop.js"></script>
+  <script src="js/microtasks.js"></script>
+  <script src="js/promise-chain.js"></script>
+  <script src="js/async-errors.js"></script>
+  <script src="js/debounce.js"></script>
+  <script src="js/throttle.js"></script>
+  <script src="js/abort.js"></script>
+  <script src="js/tests.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
